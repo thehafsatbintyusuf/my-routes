@@ -148,6 +148,8 @@ ul {
 /* Button stylings */
 button{
     cursor: pointer;
+    border-radius: var(--radius);
+    padding: 10px;
 }
 #add-place-btn, #add-route-btn {
   display: block;
@@ -161,6 +163,16 @@ button{
   border: none;
   border-radius: var(--radius);
   cursor: pointer;
+}
+
+#add-route-btn {
+  text-align: center;
+}
+
+#add-place-btn:hover,
+#add-route-btn:hover {
+  background: #8C2650;
+  text-decoration: none;
 }
 .state-actions button,#add-state-btn {
   height: 40px;
@@ -185,10 +197,525 @@ button{
 #add-state-btn{
 color: var(--rose);
 border: 2px solid var(--rose);
-padding: 3px auto;
 font-size:16px;
 font-weight: 600;
 display: block;
 margin: 0px auto;
 background-color: var(--white);
+}
+/* ===== 6. DIALOGS ===== */
+dialog {
+  width: min(90vw, 420px);
+  padding: 24px;
+  border: 3px double var(--rose);
+  border-radius: 16px;
+  background: var(--blush);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgba(58, 31, 51, 0.5);
+}
+
+dialog h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+dialog p {
+  margin: 8px 0 0;
+}
+
+#state-error,
+#edit-state-error,
+#place-error {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+/* Heading, labels and inputs take the full row; the two buttons sit side by side */
+dialog form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+}
+
+dialog form > :not(button) {
+  grid-column: 1 / -1;
+}
+
+dialog button {
+  height: 46px;
+  font-weight: 600;
+}
+
+dialog button[type="button"] {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+}
+
+dialog button[type="submit"] {
+  border: none;
+  background: var(--rose);
+  color: var(--white);
+}
+
+/* The delete dialogs get a red confirm button */
+#delete-form button[type="submit"],
+#delete-place-form button[type="submit"],
+#delete-state-form button[type="submit"] {
+  background: var(--danger);
+}
+/* ===== 3. HEADERS AND HEADINGS ===== */
+header > a:first-child {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 500;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* The small label headings above lists ("My places", "Routes") */
+main > h2 {
+  margin: 28px 0 12px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* ===== 4. LISTS AS CARDS ===== */
+#places-list,
+#routes-list {
+  display: grid;
+  gap: 12px;
+}
+
+#places-list li,
+#routes-list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 0 16px;
+  background: var(--white);
+  border: 1px solid var(--mauve);
+  border-radius: 14px;
+}
+
+#places-list li:hover,
+#routes-list li:hover {
+  border-color: var(--rose);
+}
+
+#places-list a,
+#routes-list a {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+#places-list a:hover,
+#routes-list a:hover {
+  text-decoration: none;
+}
+
+/* Makes the WHOLE card clickable, not just the name */
+#places-list a::after,
+#routes-list a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+#places-list span,
+#routes-list span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+/* ===== 5. FORMS AND INPUTS ===== */
+input[type="text"],
+input[type="search"],
+select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+input[type="file"] {
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+label {
+  display: block;
+  margin: 16px 0 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+#search {
+  margin-bottom: 4px;
+}
+/* ===== 7. ROUTE PAGE ===== */
+#route-version {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--petal);
+  color: #7A1F47;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+#route-version:empty {
+  display: none;
+}
+
+#steps-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+#steps-list li {
+  position: relative;
+  padding: 16px 16px 16px 60px;
+  background: var(--white);
+  border: 1px solid var(--mauve);
+  border-radius: 14px;
+  counter-increment: step;
+}
+
+/* The numbered circle, made by CSS */
+#steps-list li::before {
+  content: counter(step);
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#steps-list h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+#steps-list p {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+#steps-list p:first-of-type {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+#total {
+  margin: 20px 0 0;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--plum);
+  color: var(--white);
+  font-size: 1.1rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#edit-btn,
+#delete-btn,
+#delete-place-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  margin-top: 12px;
+  background: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+
+#edit-btn {
+  border: 2px solid var(--rose);
+  color: var(--rose);
+}
+
+#edit-btn:hover {
+  background: var(--petal);
+  text-decoration: none;
+}
+
+#delete-btn,
+#delete-place-btn {
+  border: 2px solid var(--danger);
+  color: var(--danger);
+}
+
+#delete-place-btn {
+  margin-top: 32px;
+}
+/* ===== 8. ADD-ROUTE FORM ===== */
+.step {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--mauve);
+  border-radius: 16px;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--rose);
+}
+
+.step label input,
+.step label select {
+  margin-top: 6px;
+}
+
+.step h3 {
+  margin: 20px 0 8px;
+  font-size: 0.95rem;
+}
+
+.checkpoint-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.checkpoint-row input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+}
+
+.checkpoint-row button {
+  flex: none;
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.checkpoint-row button:last-child {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.add-checkpoint-btn,
+#add-step-btn {
+  width: 100%;
+  height: 44px;
+  border: 1px dashed var(--rose);
+  background: var(--white);
+  color: var(--rose);
+  font-weight: 600;
+}
+
+#add-step-btn {
+  margin-top: 16px;
+}
+
+.remove-step-btn {
+  margin-top: 12px;
+  padding: 8px 0;
+  border: none;
+  background: none;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+#save-route-btn {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin-top: 16px;
+  border: none;
+  background: var(--rose);
+  color: var(--white);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+#save-route-btn:hover {
+  background: #8C2650;
+}
+/* ===== 9. BUTTON INTERACTIONS ===== */
+
+/* Smooth changes instead of sudden ones */
+button,
+#add-route-btn,
+#edit-btn,
+.carousel-arrow {
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+/* A small "press" effect when you click */
+button:active,
+#add-route-btn:active,
+#edit-btn:active {
+  transform: scale(0.97);
+}
+
+/* Rename and carousel arrows */
+.btn-rename:hover {
+  background-color: #8C2650;
+  border-color: #8C2650;
+}
+
+.carousel-arrow:hover {
+  background: var(--petal);
+  border-color: var(--rose);
+}
+
+/* Delete buttons fill with red */
+.btn-delete:hover,
+#delete-btn:hover,
+#delete-place-btn:hover {
+  background: var(--danger);
+  color: var(--white);
+}
+
+/* + Add state */
+#add-state-btn:hover {
+  background: var(--petal);
+}
+
+/* Dialog buttons */
+dialog button[type="button"]:hover {
+  background: var(--petal);
+  border-color: var(--rose);
+}
+
+dialog button[type="submit"]:hover {
+  background: #8C2650;
+}
+
+#delete-form button[type="submit"]:hover,
+#delete-place-form button[type="submit"]:hover,
+#delete-state-form button[type="submit"]:hover {
+  background: #8F1C16;
+}
+
+/* Add-route form buttons */
+.checkpoint-row button:hover,
+.add-checkpoint-btn:hover,
+#add-step-btn:hover {
+  background: var(--petal);
+}
+
+.checkpoint-row button:last-child:hover {
+  background: var(--danger);
+  color: var(--white);
+}
+
+.remove-step-btn:hover {
+  text-decoration: underline;
+}
+/* ===== 11. FILE INPUT BUTTON ===== */
+input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--rose);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--rose);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: var(--rose);
+  color: var(--white);
+}
+/* ===== 12. LOAD ANIMATION ===== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+header,
+main {
+  animation: fade-up 0.5s ease-out backwards;
+}
+
+main {
+  animation-delay: 0.1s;
+}
+
+/* Cards appear one after another */
+.state-card,
+#routes-list li,
+#steps-list li {
+  animation: fade-up 0.45s ease-out backwards;
+  animation-delay: 0.25s;
+}
+
+.state-card:nth-child(2),
+#routes-list li:nth-child(2),
+#steps-list li:nth-child(2) { animation-delay: 0.35s; }
+
+.state-card:nth-child(3),
+#routes-list li:nth-child(3),
+#steps-list li:nth-child(3) { animation-delay: 0.45s; }
+
+.state-card:nth-child(n+4),
+#routes-list li:nth-child(n+4),
+#steps-list li:nth-child(n+4) { animation-delay: 0.55s; }
+
+/* People who prefer less motion get no animation */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ===== . SMALL SCREENS ===== */
+@media (max-width: 400px) {
+  .state-card {
+    flex-basis: 85%;
+  }
+
+  .state-picture {
+    height: 240px;
+  }
 }
