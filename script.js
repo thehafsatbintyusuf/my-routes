@@ -822,3 +822,27 @@ if (carouselList) {
     next.addEventListener("mouseleave", stopHover);
   }
 }
+
+// ---------- Preloader ----------
+const preloader = document.getElementById("preloader");
+
+if (preloader) {
+  if (sessionStorage.getItem("preloaderSeen")) {
+    // already shown this visit: skip it
+    preloader.remove();
+    document.body.classList.add("loaded");
+  } else {
+    sessionStorage.setItem("preloaderSeen", "yes");
+    const startTime = Date.now();
+
+    window.addEventListener("load", function () {
+      // show it for at least 800 milliseconds
+      const wait = Math.max(0, 800 - (Date.now() - startTime));
+
+      setTimeout(function () {
+        preloader.classList.add("hidden");
+        document.body.classList.add("loaded");
+      }, wait);
+    });
+  }
+}
